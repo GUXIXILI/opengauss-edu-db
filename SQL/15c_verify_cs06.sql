@@ -1,0 +1,1 @@
+SELECT "C#", CNAME FROM C813 WHERE "C#" IN ('CS-06', 'CS-98');

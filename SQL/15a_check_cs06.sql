@@ -1,0 +1,1 @@
+SELECT * FROM C813 WHERE "C#" = 'CS-06';

@@ -1,0 +1,27 @@
+CREATE TABLE S813 (
+    "S#"     CHAR(8)       NOT NULL,
+    SNAME    VARCHAR(20)   NOT NULL,
+    SEX      CHAR(2)       NOT NULL,
+    BDATE    DATE          NOT NULL,
+    HEIGHT   NUMERIC(5,1),
+    DORM     VARCHAR(20),
+    PRIMARY KEY ("S#")
+);
+
+CREATE TABLE C813 (
+    "C#"     VARCHAR(10)   NOT NULL,
+    CNAME    VARCHAR(40)   NOT NULL,
+    PERIOD   SMALLINT,
+    CREDIT   SMALLINT,
+    TEACHER  VARCHAR(20),
+    PRIMARY KEY ("C#")
+);
+
+CREATE TABLE SC813 (
+    "S#"     CHAR(8)       NOT NULL,
+    "C#"     VARCHAR(10)   NOT NULL,
+    GRADE    DECIMAL(5,2),
+    PRIMARY KEY ("S#", "C#"),
+    FOREIGN KEY ("S#") REFERENCES S813("S#"),
+    FOREIGN KEY ("C#") REFERENCES C813("C#")
+);

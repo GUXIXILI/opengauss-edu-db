@@ -1,0 +1,9 @@
+DO $$
+BEGIN
+  -- 仅在 CS-06 存在且 CS-98 未被占用时执行重命名
+  IF EXISTS (SELECT 1 FROM C813 WHERE "C#" = 'CS-06')
+     AND NOT EXISTS (SELECT 1 FROM C813 WHERE "C#" = 'CS-98') THEN
+    UPDATE SC813 SET "C#" = 'CS-98' WHERE "C#" = 'CS-06';
+    UPDATE C813 SET "C#" = 'CS-98' WHERE "C#" = 'CS-06';
+  END IF;
+END $$;
